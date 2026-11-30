@@ -156,7 +156,7 @@ const About = () => {
       id="about"
       className="bg-[#ffffff] py-20 text-neutral-900 md:py-32"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8 lg:px-2">
         {/* Gallery Plinth Masthead */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
