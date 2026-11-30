@@ -208,7 +208,7 @@ const Navbar = () => {
                       },
                       {
                         Icon: FaWhatsapp,
-                        href: "#",
+                        href: "https://wa.me/94719278827",
                         label: "WhatsApp",
                       },
                       {

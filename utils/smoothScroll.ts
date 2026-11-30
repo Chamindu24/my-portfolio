@@ -64,13 +64,13 @@ export const scrollToSection = (id: string) => {
       duration: 1.6,
       easing: (t) => 1 - Math.pow(1 - t, 5),
     });
-    history.replaceState(null, "", " "); // Remove hash from URL
+    history.replaceState(null, "", window.location.pathname + window.location.search);
     return;
   }
 
   const sectionTop = section.getBoundingClientRect().top + window.scrollY;
   animateWindowScroll({ targetY: sectionTop, duration: 1500 });
-  history.replaceState(null, "", " "); // Remove hash from URL
+  history.replaceState(null, "", window.location.pathname + window.location.search);
 };
 
 export const scrollToTop = () => {

@@ -13,6 +13,7 @@ import {
   FaRegCopy,
   FaArrowUp,
 } from "react-icons/fa";
+import Link from "next/link";
 import { scrollToSection, scrollToTop } from "../utils/smoothScroll";
 
 const EMAIL = "chamindus.22@cse.mrt.ac.lk";
@@ -235,9 +236,14 @@ const Footer = () => {
               <ul className="space-y-3">
                 {NAVIGATION.map(({ label, target, index }) => (
                   <li key={target}>
-                    <button
-                      type="button"
-                      onClick={() => scrollToSection(target)}
+                    <Link
+                      href={`/#${target}`}
+                      onClick={(event) => {
+                        if (window.location.pathname === "/") {
+                          event.preventDefault();
+                          scrollToSection(target);
+                        }
+                      }}
                       className="group inline-flex items-baseline gap-3 text-left focus-visible:outline focus-visible:outline-2 focus-visible:outline-orange-500"
                     >
                       <span className="text-xs text-neutral-400 group-hover:text-orange-500 transition-colors tabular-nums">
@@ -246,7 +252,7 @@ const Footer = () => {
                       <span className="text-sm font-medium text-neutral-800 group-hover:text-orange-600 transition-colors">
                         {label}
                       </span>
-                    </button>
+                    </Link>
                   </li>
                 ))}
               </ul>
