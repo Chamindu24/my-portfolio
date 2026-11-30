@@ -30,7 +30,7 @@ const ContactExperience = () => {
           rotation={[-Math.PI / 2, 0, 0]}
         >
           <planeGeometry args={[30, 30]} />
-          <meshStandardMaterial color="#4e2c5e" />
+          <shadowMaterial transparent opacity={0.15} />
         </mesh>
       </group>
 

@@ -51,7 +51,7 @@ const Skills = () => {
 
   const skills = [
     {
-      icon: <SiNextdotjs className="text-white text-3xl sm:text-5xl md:text-5xl lg:text-6xl" />,
+      icon: <SiNextdotjs className="text-gray-900 text-3xl sm:text-5xl md:text-5xl lg:text-6xl" />,
       label: "Next.js",
       color: "bg-black",
       proficiency: 90,
@@ -99,9 +99,9 @@ const Skills = () => {
       proficiency: 80,
     },
     {
-      icon: <SiExpress className="text-[#f8f6f6] text-3xl sm:text-5xl md:text-5xl lg:text-6xl" />,
+      icon: <SiExpress className="text-gray-900 text-3xl sm:text-5xl md:text-5xl lg:text-6xl" />,
       label: "Express",
-      color: "bg-[#000000]",
+      color: "bg-black",
       proficiency: 80,
     },
     {
@@ -135,7 +135,7 @@ const Skills = () => {
       proficiency: 90,
     },
     {
-      icon: <SiFirebase className="text-[#FFCA28] text-3xl sm:text-5xl md:text-5xl lg:text-6xl  " />,
+      icon: <SiFirebase className="text-[#FFCA28] text-3xl sm:text-5xl md:text-5xl lg:text-6xl" />,
       label: "Firebase",
       color: "bg-[#FFCA28]",
       proficiency: 70,
@@ -149,13 +149,16 @@ const Skills = () => {
   ];
 
   return (
-    <section id="skills" className="py-2 bg-black">
+    <section id="skills" className="py-2 bg-white">
       {isMounted && (
         <div className="relative flex w-full mt-4 flex-col items-center justify-center overflow-hidden py-6 sm:py-8 md:py-12">
-          <VelocityScroll defaultVelocity={0.3} className="text-white">
+          <VelocityScroll defaultVelocity={0.3} className="text-gray-900">
             <div className="flex items-center space-x-6 sm:space-x-8 md:space-x-12">
               {skills.map((skill, index) => (
-                <div key={index} className="flex items-center space-x-1.5 sm:space-x-2">
+                <div
+                  key={index}
+                  className="flex items-center space-x-1.5 sm:space-x-2"
+                >
                   <div>{skill.icon}</div>
                   <span className="text-sm sm:text-xl md:text-2xl lg:text-2xl font-light whitespace-nowrap">
                     {skill.label}
@@ -165,8 +168,9 @@ const Skills = () => {
             </div>
           </VelocityScroll>
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-black to-transparent z-20" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-black to-transparent z-20" />
+          {/* White gradient overlays for light mode */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-white to-transparent z-20" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-white to-transparent z-20" />
         </div>
       )}
     </section>

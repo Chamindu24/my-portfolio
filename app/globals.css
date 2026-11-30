@@ -2,99 +2,155 @@
 @tailwind components;
 @tailwind utilities;
 
+::selection {
+  background-color: rgb(249 115 22 / 15%);
+  color: #F97316;
+}
+
+/* ========================================
+   GLOBAL TYPOGRAPHY
+======================================== */
+
+html,
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-jakarta), sans-serif;
 }
 
-@layer base {
-  :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
-  }
-}
-
-@layer base {
-  * {
-    @apply border-border;
-  }
-  body {
-    @apply bg-background text-foreground;
-  }
-}
-
-
-@layer utilities {
-  .border-border {
-    border-color: var(--border-color);
-  }
-  .bg-background {
-    background-color: var(--background-color);
-  }
-  .text-foreground {
-    color: var(--foreground-color);
-  }
-}
-
-* {
-  @apply border-border;
-}
 body {
   @apply bg-background text-foreground;
 }
+
+html {
+  scroll-behavior: auto;
+}
+
+/* ========================================
+   LIGHT THEME — WHITE & ORANGE
+======================================== */
+
+@layer base {
+  :root {
+    /* Backgrounds */
+    --background: 0 0% 100%;
+    --foreground: 0 0% 9%;
+
+    /* Cards */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9%;
+
+    /* Popovers */
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9%;
+
+    /* Primary — Orange */
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Secondary — Soft orange */
+    --secondary: 24 100% 97%;
+    --secondary-foreground: 24 95% 35%;
+
+    /* Muted */
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 43%;
+
+    /* Accent — Pale orange */
+    --accent: 24 100% 96%;
+    --accent-foreground: 24 95% 35%;
+
+    /* Destructive */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs */
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+
+    /* Focus ring — Orange */
+    --ring: 24 95% 53%;
+
+    /* Charts */
+    --chart-1: 24 95% 53%;
+    --chart-2: 35 90% 60%;
+    --chart-3: 15 80% 45%;
+    --chart-4: 45 90% 60%;
+    --chart-5: 0 75% 60%;
+
+    /* Border radius */
+    --radius: 0.5rem;
+  }
+
+  /* ========================================
+     DARK THEME
+     (Retained for components that use .dark)
+  ======================================== */
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 24 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 0 0% 16%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 24 40% 18%;
+    --accent-foreground: 24 95% 65%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+
+    --ring: 24 95% 53%;
+
+    --chart-1: 24 95% 53%;
+    --chart-2: 35 90% 60%;
+    --chart-3: 15 80% 45%;
+    --chart-4: 45 90% 60%;
+    --chart-5: 0 75% 60%;
+  }
+
+  /* Global border defaults */
+  * {
+    @apply border-border;
+  }
+
+  /* Global body theme */
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  /* Form controls inherit the app font */
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
 @keyframes slide-in-left {
   0% {
     transform: translateX(-50%);
     opacity: 0;
   }
+
   100% {
     transform: translateX(0);
     opacity: 1;
@@ -106,13 +162,13 @@ body {
     transform: translateX(50%);
     opacity: 0;
   }
+
   100% {
     transform: translateX(0);
     opacity: 1;
   }
 }
 
-/* Tailwind custom animations */
 .animate-slide-in-left {
   animation: slide-in-left 1s ease-out forwards;
 }
@@ -120,19 +176,14 @@ body {
 .animate-slide-in-right {
   animation: slide-in-right 1s ease-out forwards;
 }
-@keyframes rotate-border {
-  0% {
-    transform: rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg);
-  }
-}
+
+/* Rotating border animation */
 
 @keyframes rotate-border {
   0% {
     transform: rotate(0deg);
   }
+
   100% {
     transform: rotate(360deg);
   }
@@ -141,9 +192,10 @@ body {
 .animate-rotate-border {
   animation: rotate-border 8s linear infinite;
 }
-html {
-  scroll-behavior: auto;
-}
+
+/* ========================================
+   LENIS SMOOTH SCROLL
+======================================== */
 
 html.lenis,
 html.lenis body {
@@ -162,43 +214,42 @@ html.lenis body {
   pointer-events: none;
 }
 
+/* ========================================
+   SCROLLBAR — WHITE & ORANGE
+======================================== */
 
-
-
-/* Modern Professional Scrollbar */
-
-/* 1. Container width */
 ::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 
-/* 2. The Track (pure black background) */
 ::-webkit-scrollbar-track {
-  background: #000; /* BLACK */
+  background: #ffffff;
 }
 
-/* 3. The Thumb */
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, #ef4444, #dc2626);
-  border-radius: 10px;
+  background: linear-gradient(
+    180deg,
+    #fb923c,
+    #f97316
+  );
 
-  /* Professional separation */
-  border: 2px solid #000;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
   background-clip: padding-box;
   transition: background 0.2s ease;
 }
 
-/* 4. Hover State */
 ::-webkit-scrollbar-thumb:hover {
-  background: #dc2626;
-  border: 1px solid #000;
+  background: #ea580c;
+  border: 1px solid #ffffff;
 }
 
-/* Firefox Support */
+/* Firefox scrollbar */
+
 @supports (scrollbar-width: thin) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #dc2626 #000;
+    scrollbar-color: #f97316 #ffffff;
   }
 }

@@ -1,402 +1,314 @@
-"use client";
-
-import { useRef } from "react";
-import { motion, useTransform, useScroll, useSpring } from "framer-motion";
 import Image from "next/image";
-import { FaArrowRight, FaExternalLinkAlt } from "react-icons/fa";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
-const projects = [
+const profile = "https://github.com/Chamindu24";
+
+// The first four appear on the home page, so keep your strongest work at the top
+export const projects = [
   {
     title: "Creator Boost",
-    tech: "Spring Boot • Kafka • WebSocket",
-    description:
-      "Microservices-based platform for social media creators with real-time messaging, bookings, and secure payments.",
-    image: "/works/creatorboost.png",
+    tech: ["Spring Boot", "Kafka", "WebSocket"],
+    description: [
+      "Creator Boost helps social media creators manage bookings and connect with clients in one place.",
+      "Real-time messaging and secure payments support each booking. The platform is built with Spring Boot, Kafka, and WebSockets.",
+    ],
+    image: "/work2/creatorboost.jpg",
+    hoverImage: "/works/creatorboost.png",
     link: "https://github.com/Creator-Boost",
   },
   {
     title: "Real-time Chat App",
-    tech: "Firebase • Expo • React Native",
-    description:
-      "Cross-platform chat application with authentication, image sharing, and real-time synchronization.",
-    image: "/works/chat.jpg",
-    link: "https://github.com/Chamindu24/chat-app",
-  },
-  {
-    title: "AI-Powered Notepad",
-    tech: "Gemini API • Next.js • AI",
-    description:
-      "Smart note-taking app that summarizes and enhances text using natural language processing.",
-    image: "/works/calc.jpg",
-    link: "https://github.com/Chamindu24/calculator_ai",
+    tech: ["Firebase", "Expo", "React Native"],
+    description: [
+      "A cross-platform chat app for keeping conversations and shared images in sync.",
+      "Authentication protects accounts while Firebase synchronizes messages across React Native clients built with Expo.",
+    ],
+    image: "/work2/app.jpg",
+    hoverImage: "/works/chat.jpg",
+    link: `${profile}/chat-app`,
   },
   {
     title: "Shopzy E-Commerce",
-    tech: "Next.js  • MySQL",
-    description:
-      "Full-stack e-commerce platform for a retail chain focusing on electronics and toys.",
-    image: "/works/ecommerce.png",
-    link: "https://github.com/Chamindu24/E_commerce_29",
-  },
-  {
-    title: "Shopzy Admin Dashboard",
-    tech: "Next.js • Analytics • MySQL",
-    description:
-      "Admin panel for managing products, orders, customers, and analytics-driven insights.",
-    image: "/works/ecommerceadmin.png",
-    link: "https://github.com/Chamindu24/E_commerce_29_admin_web",
-  },
-  {
-    title: "Celestia25",
-    tech: "Next.js • MongoDB • Cloudinary",
-    description:
-      "Seat reservation system designed for a candle night dinner event.",
-    image: "/works/Screenshot (370).png",
-    link: "https://github.com/Chamindu24/admin-page",
+    tech: ["Next.js", "MySQL"],
+    description: [
+      "An online storefront for a retail business selling electronics and toys.",
+      "Customers can explore the catalog and purchase products through a full-stack application built with Next.js and MySQL.",
+    ],
+    image: "/work2/ecommece.jpg",
+    hoverImage: "/works/ecommerce.png",
+    link: `${profile}/E_commerce_29`,
   },
   {
     title: "Face Recognition Attendance",
-    tech: "Python • AI • Computer Vision",
-    description:
-      "AI-powered attendance system using real-time facial recognition and voice notifications.",
-    image: "/works/face.png",
-    link: "https://github.com/Chamindu24/face_recognition",
+    tech: ["Python", "AI", "Computer Vision"],
+    description: [
+      "An attendance tool that uses computer vision to identify people through facial recognition.",
+      "It records attendance in real time and provides voice notifications, using Python and AI.",
+    ],
+    image: "/work2/face.jpg",
+    hoverImage: "/works/face.png",
+    link: `${profile}/face_recognition`,
+  },
+  {
+    title: "Real-time Chat App",
+    tech: ["Firebase", "Expo", "React Native"],
+    description: [
+      "A cross-platform chat app for keeping conversations and shared images in sync.",
+      "Authentication protects accounts while Firebase synchronizes messages across React Native clients built with Expo.",
+    ],
+    image: "/work2/app.jpg",
+    hoverImage: "/works/chat.jpg",
+    link: `${profile}/chat-app`,
+  },
+  {
+    title: "Shopzy Admin Dashboard",
+    tech: ["Next.js", "Analytics", "MySQL"],
+    description: [
+      "Shopzy's admin dashboard gives staff a place to manage products, orders, and customer records.",
+      "Analytics help monitor store activity. The dashboard is built with Next.js and MySQL.",
+    ],
+    image: "/work2/ecommerceadmin.jpg",
+    hoverImage: "/works/ecommerceadmin.png",
+    link: `${profile}/E_commerce_29_admin_web`,
+  },
+  {
+    title: "AI-Powered Notepad",
+    tech: ["Gemini API", "Next.js"],
+    description: [
+      "A digital notepad for capturing and organizing written notes.",
+      "The Gemini API can summarize and improve text, bringing AI-assisted editing into a Next.js app.",
+    ],
+    image: "/work2/calc.jpg",
+    hoverImage: "/works/calc.jpg",
+    link: `${profile}/calculator_ai`,
+  },
+  {
+    title: "Celestia25",
+    tech: ["Next.js", "MongoDB", "Cloudinary"],
+    description: [
+      "A seat-booking experience for Celestia25's candlelight dinner event.",
+      "Guests can reserve places online in an application built with Next.js, MongoDB, and Cloudinary.",
+    ],
+    image: "/work2/cel.jpg",
+    hoverImage: "/works/Screenshot%20(370).png",
+    link: `${profile}/admin-page`,
   },
   {
     title: "Travel Management System",
-    tech: "Next.js • Node.js • MongoDB",
-    description:
-      "Full-featured travel management system with booking, itinerary planning, and user management.",
-    image: "/works/travel.png",
-    link: "https://github.com/Chamindu24",
+    tech: ["Next.js", "Node.js", "MongoDB"],
+    description: [
+      "A travel management app for organizing trip bookings and itinerary planning.",
+      "It also includes user-management features, built with Next.js, Node.js, and MongoDB.",
+    ],
+    image: "/work2/travel.png",
+    hoverImage: "/works/travel.png",
+    link: profile,
   },
   {
     title: "Restaurant Website",
-    tech: "React • Tailwind • Firebase",
-    description:
-      "Modern restaurant website with online menu, reservations, and dynamic content management.",
-    image: "/works/res.png",
-    link: "https://github.com/Chamindu24",
+    tech: ["React", "Tailwind CSS", "Firebase"],
+    description: [
+      "A restaurant website that presents the menu and gives customers a way to make reservations.",
+      "Firebase supports dynamic content alongside a front end built with React and Tailwind CSS.",
+    ],
+    image: "/work2/res.jpg",
+    hoverImage: "/works/res.png",
+    link: profile,
   },
   {
-    title: "Real State Management System",
-    tech: "Next.js • PostgreSQL • Prisma",
-    description:
-      "Comprehensive real estate platform with property listings, agent management, and analytics.",
-    image: "/works/real.png",
-    link: "https://github.com/Chamindu24",
+    title: "Real Estate Management System",
+    tech: ["Next.js", "PostgreSQL", "Prisma"],
+    description: [
+      "A platform for organizing property listings and agent information.",
+      "Analytics add operational insights, with a Next.js front end and PostgreSQL data managed through Prisma.",
+    ],
+    image: "/work2/real.jpg",
+    hoverImage: "/works/real.png",
+    link: profile,
   },
   {
-    title: "HealthCare Management System",
-    tech: "Spring Boot • React • MySQL",
-    description:
-      "Healthcare platform with patient records, appointment scheduling, and doctor dashboards.",
-    image: "/works/medi.png",
-    link: "https://github.com/Chamindu24",
+    title: "Healthcare Management System",
+    tech: ["Spring Boot", "React", "MySQL"],
+    description: [
+      "A healthcare system for maintaining patient records and coordinating appointments.",
+      "Doctor-facing dashboards present relevant information in an application built with Spring Boot, React, and MySQL.",
+    ],
+    image: "/work2/medi.jpg",
+    hoverImage: "/works/medi.png",
+    link: profile,
+  },
+  {
+    title: "LushWare Decision Intelligence",
+    tech: ["Spring Boot", "React", "MySQL"],
+    description: [
+      "A LushWare website introducing its autonomous decision-intelligence services to organizations across several industries.",
+      "It highlights predictive analytics, process automation, decision optimization, and real-time monitoring.",
+    ],
+    image: "/work2/lush.jpg",
+    link: profile,
   },
 ];
 
-/* ─────────────────────────────────────────────
-   DESKTOP  (md+): original 3-column parallax
-   TABLET   (sm–md): 2-column simplified parallax
-   MOBILE   (<sm): single-column stacked cards
-   ───────────────────────────────────────────── */
-
-/* ── Desktop 3-column layout (unchanged) ── */
-const DesktopGrid = ({ smoothProgress }) => {
-  const y1 = useTransform(smoothProgress, [0, 1], ["0%", "-120%"]);
-  const y2 = useTransform(smoothProgress, [0, 1], ["60%", "-160%"]);
-  const y3 = useTransform(smoothProgress, [0, 1], ["-30%", "-100%"]);
-
-  return (
-    <div className="absolute inset-0 z-20 grid grid-cols-3 gap-4 px-20 pointer-events-auto">
-      {/* Column 1 */}
-      <motion.div style={{ y: y1 }} className="flex flex-col gap-[40vh] mt-[60vh]">
-        {projects.slice(0, 3).map((project, i) => (
-          <ProjectCard key={i} project={project} index={i} />
-        ))}
-      </motion.div>
-
-      {/* Column 2 */}
-      <motion.div style={{ y: y2 }} className="flex flex-col gap-[60vh]">
-        <div className="h-[90vh]" />
-        {projects.slice(3, 6).map((project, i) => (
-          <ProjectCard key={i} project={project} index={i + 3} />
-        ))}
-      </motion.div>
-
-      {/* Column 3 */}
-      <motion.div style={{ y: y3 }} className="flex flex-col gap-[50vh] mt-[80vh]">
-        {projects.slice(6, 11).map((project, i) => (
-          <ProjectCard key={i} project={project} index={i + 6} />
-        ))}
-        <div className="h-[50vh] flex items-center justify-center">
-          <motion.div
-            whileHover={{ x: 10 }}
-            className="flex items-center gap-6 group cursor-pointer"
-            onClick={() => scrollToSection("contact")}
-          >
-            <span className="text-white text-4xl font-black uppercase tracking-tighter group-hover:text-red-600 transition-colors">
-              Let's Talk
-            </span>
-            <div className="w-12 h-12 rounded-full border border-red-600 flex items-center justify-center">
-              <FaArrowRight className="text-red-600" />
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
-
-/* ── Tablet 2-column layout ── */
-const TabletGrid = ({ smoothProgress }) => {
-  const yA = useTransform(smoothProgress, [0, 1], ["0%", "-110%"]);
-  const yB = useTransform(smoothProgress, [0, 1], ["40%", "-140%"]);
-
-  const colA = projects.filter((_, i) => i % 2 === 0); // 0,2,4,6,8,10
-  const colB = projects.filter((_, i) => i % 2 !== 0); // 1,3,5,7,9
-
-  return (
-    <div className="absolute inset-0 z-20 grid grid-cols-2 gap-3 px-6 pointer-events-auto">
-      {/* Column A */}
-      <motion.div style={{ y: yA }} className="flex flex-col gap-[28vh] mt-[50vh]">
-        {colA.map((project, i) => (
-          <ProjectCard key={i} project={project} index={projects.indexOf(project)} cardSize="tablet" />
-        ))}
-      </motion.div>
-
-      {/* Column B */}
-      <motion.div style={{ y: yB }} className="flex flex-col gap-[28vh] mt-[80vh]">
-        {colB.map((project, i) => (
-          <ProjectCard key={i} project={project} index={projects.indexOf(project)} cardSize="tablet" />
-        ))}
-        {/* CTA */}
-        <div className="h-[30vh] flex items-center justify-center">
-          <motion.div
-            whileHover={{ x: 8 }}
-            className="flex items-center gap-3 group cursor-pointer"
-            onClick={() => scrollToSection("contact")}
-          >
-            <span className="text-white text-2xl font-black uppercase tracking-tighter group-hover:text-red-600 transition-colors">
-              Let's Talk
-            </span>
-            <div className="w-9 h-9 rounded-full border border-red-600 flex items-center justify-center flex-shrink-0">
-              <FaArrowRight className="text-red-600" size={10} />
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
-
-/* ── Mobile single-column layout ── */
-const MobileGrid = ({ smoothProgress }) => {
-  const y = useTransform(smoothProgress, [0, 1], ["10%", "-90%"]);
-
-  return (
-    <div className="absolute inset-0 z-20 px-4 pointer-events-auto">
-      <motion.div style={{ y }} className="flex flex-col gap-[20vh] mt-[45vh]">
-        {projects.map((project, i) => (
-          <ProjectCard key={i} project={project} index={i} cardSize="mobile" />
-        ))}
-        {/* CTA */}
-        <div className="h-[25vh] flex items-center justify-center">
-          <motion.div
-            whileHover={{ x: 6 }}
-            className="flex items-center gap-3 group cursor-pointer"
-            onClick={() => scrollToSection("contact")}
-          >
-            <span className="text-white text-xl font-black uppercase tracking-tighter group-hover:text-red-600 transition-colors">
-              Let's Talk
-            </span>
-            <div className="w-8 h-8 rounded-full border border-red-600 flex items-center justify-center flex-shrink-0">
-              <FaArrowRight className="text-red-600" size={9} />
-            </div>
-          </motion.div>
-        </div>
-      </motion.div>
-    </div>
-  );
-};
-
-/* ─────────────────────────────────────────────
-   Main section
-   ───────────────────────────────────────────── */
-const Projects = () => {
-  const containerRef = useRef(null);
-
-  const { scrollYProgress } = useScroll({
-    target: containerRef,
-    offset: ["start start", "end end"],
-  });
-
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 70,
-    damping: 30,
-  });
-
-  return (
-    <section
-      id="projects"
-      ref={containerRef}
-      /* 
-        Scroll height adapts per breakpoint:
-          mobile  → 500vh  (1 col, 11 cards)
-          tablet  → 400vh  (2 cols)
-          desktop → 300vh  (3 cols, original)
-      */
-      className="relative bg-black
-        min-h-[500vh]
-        sm:min-h-[420vh]
-        md:min-h-[360vh]
-        lg:min-h-[300vh]"
+export const ProjectCard = ({
+  project,
+  index = 0,
+  heading: Heading = "h3",
+  imageSizes = "(min-width: 1296px) 536px, (min-width: 1024px) calc(50vw - 64px), (min-width: 640px) calc(50vw - 48px), calc(100vw - 40px)",
+}) => (
+  <article className="group h-full overflow-hidden rounded-2xl border-0 border-neutral-100 bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.08)] focus-within:ring-2 focus-within:ring-red-600">
+    <a
+      href={project.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="flex h-full flex-col focus-visible:outline-none"
     >
-      {/* ── Sticky stage ── */}
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-
-        {/* Cinematic background */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src="/mycover.png"
-            alt="Cover"
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-transparent to-black" />
-        </div>
-
-        {/* Watermark headline */}
-        <div className="relative z-10 h-full flex flex-col justify-end pointer-events-none
-          p-6 sm:p-8 md:p-10 lg:p-14">
-          <div className="max-w-4xl mx-auto text-center">
-            <motion.h3
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              className="font-black tracking-tighter text-white opacity-20 leading-[0.7]
-                text-5xl
-                sm:text-7xl
-                md:text-8xl
-                lg:text-[10rem]"
-            >
-              PROJECTS
-            </motion.h3>
-          </div>
-        </div>
-
-        {/* ── Responsive grid layers (CSS show/hide) ── */}
-
-        {/* Mobile: visible below sm */}
-        <div className="block sm:hidden w-full h-full absolute inset-0">
-          <MobileGrid smoothProgress={smoothProgress} />
-        </div>
-
-        {/* Tablet: sm → lg */}
-        <div className="hidden sm:block lg:hidden w-full h-full absolute inset-0">
-          <TabletGrid smoothProgress={smoothProgress} />
-        </div>
-
-        {/* Desktop: lg+ (original unchanged) */}
-        <div className="hidden lg:block w-full h-full absolute inset-0">
-          <DesktopGrid smoothProgress={smoothProgress} />
-        </div>
-
-      </div>
-    </section>
-  );
-};
-
-/* ─────────────────────────────────────────────
-   Project Card  (size-aware)
-   ───────────────────────────────────────────── */
-const ProjectCard = ({ project, index, cardSize = "desktop" }) => {
-  const isMobile = cardSize === "mobile";
-  const isTablet = cardSize === "tablet";
-
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 100 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
-      className="group relative flex flex-col w-full max-w-[1400px] mx-auto overflow-hidden rounded-[4px]"
-    >
-      {/* Meta tag row */}
-      <div className="flex justify-between items-end mb-3 sm:mb-4 px-2">
-        <span
-          className={`text-red-600 font-mono tracking-widest uppercase
-            ${isMobile ? "text-[9px]" : isTablet ? "text-[9px]" : "text-[10px]"}`}
-        >
-          0{index + 1}
-        </span>
-        <span className="h-[1px] flex-grow mx-3 sm:mx-4 bg-white/10" />
-      </div>
-
-      {/* Cinematic frame */}
-      <div
-        className="relative w-full bg-zinc-950 overflow-hidden rounded-sm
-          border border-white/5 ring-1 ring-white/10
-          group-hover:ring-red-600/50 transition-all duration-700
-          aspect-[4/3] sm:aspect-[3/2]"
-      >
+      <div className="relative aspect-[16/9] overflow-hidden bg-neutral-100">
         <Image
           src={project.image}
-          alt={project.title}
+          alt={`Screenshot of ${project.title}`}
           fill
-          className="object-cover transition-all duration-1000 ease-out"
+          sizes={imageSizes}
+          quality={90}
+          className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
-
-        {/* Inner gradient */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-60" />
-
-        {/* Hover reveal */}
+        {project.hoverImage && (
+          <Image
+            src={project.hoverImage}
+            alt=""
+            fill
+            sizes={imageSizes}
+            quality={90}
+            className="pointer-events-none object-cover object-top opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100"
+          />
+        )}
         <div
-          className="absolute inset-0 flex flex-col justify-end
-            translate-y-8 group-hover:translate-y-0
-            opacity-0 group-hover:opacity-100
-            transition-all duration-500
-            p-4 sm:p-6 md:p-8"
+          aria-hidden="true"
+          className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200/80 bg-white/95 text-xs font-semibold text-neutral-900 shadow-sm backdrop-blur"
         >
-          <div className="flex items-center justify-between gap-2">
-            <h4
-              className="font-bold text-white uppercase tracking-tighter leading-none
-                text-base sm:text-lg md:text-xl lg:text-2xl"
-            >
-              {project.title}
-            </h4>
-            <a
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="p-2 sm:p-3 bg-red-600 text-white rounded-full
-                hover:scale-110 transition-transform flex-shrink-0"
-            >
-              <FaExternalLinkAlt size={isMobile ? 9 : isTablet ? 10 : 12} />
-            </a>
-          </div>
-
-          {/* Show description on mobile/tablet hover too */}
-          {(isMobile || isTablet) && (
-            <p className="mt-2 text-[10px] text-white/70 leading-snug line-clamp-2">
-              {project.description}
-            </p>
-          )}
+          {String(index + 1).padStart(2, "0")}
         </div>
       </div>
 
-      {/* Static label */}
-      <div className="mt-3 sm:mt-4 flex items-center justify-between">
-        <h5
-          className="font-bold text-zinc-200 group-hover:text-white uppercase transition-colors
-            text-[11px] sm:text-xs md:text-sm"
-        >
+      <div className="flex flex-1 flex-col p-5 sm:p-6">
+        <Heading className="text-xl font-semibold tracking-tight text-neutral-950 transition-colors group-hover:text-red-600 sm:text-2xl">
           {project.title}
-        </h5>
-        <div className="w-2 h-2 rounded-full bg-red-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+        </Heading>
+        <div className="mt-3 space-y-3 text-sm leading-6 text-neutral-600 sm:text-[15px]">
+          {project.description.map((paragraph, paragraphIndex) => (
+            <p key={`${project.title}-description-${paragraphIndex}`}>
+              {paragraph}
+            </p>
+          ))}
+        </div>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {project.tech.map((technology) => (
+            <span
+              key={technology}
+              className="rounded-full border border-neutral-200 px-3 py-1 text-xs font-medium text-neutral-600"
+            >
+              {technology}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-auto border-t border-neutral-100 pt-4">
+          <span className="group/button relative inline-flex h-10 items-center overflow-hidden rounded-full border-2 border-[#111111] bg-white pl-1 pr-5 transition-all duration-300 hover:border-[#F97316] group-hover:border-[#F97316] group-focus-visible:border-[#F97316]">
+            <span className="absolute inset-0 z-0 translate-y-full bg-[#F97316] transition-transform duration-500 group-hover/button:translate-y-0 group-focus-visible/button:translate-y-0" />
+            <span className="relative z-10 flex h-7 w-7 items-center justify-center overflow-hidden rounded-full bg-[#F97316] text-white transition-transform duration-500 group-hover/button:scale-90 group-hover/button:rotate-[-10deg] group-focus-visible/button:scale-90">
+              <span className="flex items-center transition-transform duration-500 group-hover/button:translate-x-7 group-focus-visible/button:translate-x-7">
+                <ArrowUpRight size={14} className="shrink-0" />
+                <ArrowUpRight
+                  size={14}
+                  className="absolute -translate-x-7 shrink-0"
+                />
+              </span>
+            </span>
+            <span className="relative z-10 ml-3 h-4 overflow-hidden">
+              <span className="flex flex-col transition-transform duration-500 group-hover/button:-translate-y-1/2 group-focus-visible/button:-translate-y-1/2">
+                <span className="flex h-4 items-center text-xs font-semibold text-[#111111]">
+                  {project.link === profile
+                    ? "Explore GitHub profile"
+                    : "View on GitHub"}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-4 items-center text-xs font-semibold text-white"
+                >
+                  {project.link === profile
+                    ? "Explore GitHub profile"
+                    : "View on GitHub"}
+                </span>
+              </span>
+            </span>
+          </span>
+        </div>
       </div>
-    </motion.div>
-  );
-};
+    </a>
+  </article>
+);
+
+// Home Page Projects Section
+const Projects = () => (
+  <section id="projects" className="bg-white py-20 text-neutral-900 md:py-32">
+    <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-0">
+      <div className="flex flex-col gap-6 border-t border-neutral-100 pt-12 md:pt-16 lg:flex-row lg:items-start lg:justify-between">
+        <div className="max-w-3xl">
+          <h2 className="text-3xl font-semibold leading-[1] tracking-[-0.04em] sm:text-4xl lg:text-[3.5rem]">
+            Software designed to solve real problems.
+          </h2>
+        </div>
+
+        <div className="max-w-md lg:shrink-0">
+          <p className="text-sm leading-7 text-neutral-600 sm:text-base">
+            A selection of web, mobile, and AI projects built with a focus on
+            useful features, thoughtful design, and maintainable engineering.
+          </p>
+          <Link
+            href="/projects"
+            className="group/button relative mt-5 inline-flex h-11 items-center overflow-hidden rounded-full border-2 border-[#111111] bg-white pl-1 pr-5 transition-all duration-500 hover:scale-[1.02] hover:border-[#F97316] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F97316]"
+          >
+            <span className="absolute inset-0 z-0 translate-y-full bg-[#F97316] transition-transform duration-500 group-hover/button:translate-y-0" />
+            <span className="relative z-10 flex h-9 w-9 items-center justify-center overflow-hidden rounded-full bg-[#F97316] text-white transition-transform duration-500 group-hover/button:scale-90 group-hover/button:rotate-[-10deg]">
+              <span className="flex items-center transition-transform duration-500 group-hover/button:translate-x-8">
+                <ArrowRight size={14} className="shrink-0" />
+                <ArrowRight
+                  size={14}
+                  className="absolute -translate-x-8 shrink-0"
+                  aria-hidden="true"
+                />
+              </span>
+            </span>
+            <span className="relative z-10 ml-3 h-4 overflow-hidden">
+              <span className="flex flex-col transition-transform duration-500 group-hover/button:-translate-y-1/2">
+                <span className="flex h-4 items-center text-xs font-semibold text-[#111111]">
+                  View all projects
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="flex h-4 items-center text-xs font-semibold text-white"
+                >
+                  View all projects
+                </span>
+              </span>
+            </span>
+          </Link>
+        </div>
+      </div>
+
+      <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-16">
+        {projects.slice(0, 2).map((project, index) => (
+          <ProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            imageSizes="(min-width: 1296px) 536px, (min-width: 1024px) calc(50vw - 64px), (min-width: 640px) calc(50vw - 48px), calc(100vw - 40px)"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Projects;
