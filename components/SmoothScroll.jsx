@@ -8,8 +8,11 @@ const SmoothScroll = () => {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const usesNativeTouchScroll =
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768;
 
-    if (prefersReducedMotion) {
+    if (prefersReducedMotion || usesNativeTouchScroll) {
       return;
     }
 

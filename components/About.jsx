@@ -187,14 +187,15 @@ const About = () => {
             <div className="mt-8 max-w-4xl">
               <h2 className="text-3xl font-semibold leading-[1.13] tracking-tight text-neutral-900 sm:text-5xl lg:text-[3rem]">
                 I’m Chamindu Sathsara, a{" "}
-                <span className="text-[#F97316]">full-stack developer</span> and
-                computer science undergraduate in Sri Lanka.
+                <span className="text-[#F97316]">software engineer</span>{" "}
+                building AI-ready products from idea to production.
               </h2>
 
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg">
-                I study Computer Science &amp; Engineering at the University of
-                Moratuwa. I build fast, scalable systems and clean digital
-                experiences, where engineering meets thoughtful design.
+                I’m a Computer Science &amp; Engineering undergraduate at the
+                University of Moratuwa, Sri Lanka. I work across web, mobile,
+                backend and AI tools to solve real problems, with a focus on
+                system design, performance and thoughtful user experience.
               </p>
             </div>
 
@@ -360,8 +361,8 @@ const About = () => {
               Technical Stack
             </h3>
             <p className="mt-2 max-w-xs text-sm leading-relaxed text-neutral-500">
-              Toggle between full stack, core development, or AI &amp;
-              infrastructure layers.
+              Browse everything, core development, or AI, data and
+              engineering tools.
             </p>
 
             {/* Layer Toggle */}
